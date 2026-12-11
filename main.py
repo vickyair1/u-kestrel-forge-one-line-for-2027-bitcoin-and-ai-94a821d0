@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""Deterministic generator for the Kestrel 2027 prediction entry.
+"""Deterministic generator for the Kestrel 2027 prediction entry (push-0400).
 
-Writes exactly one line (195 characters, UTF-8, no trailing newline)
+Writes exactly one line (155 characters, UTF-8, no trailing newline)
 to /output/entry.txt. Standard library only; no clock, randomness,
 or network access, so every run produces byte-identical output.
 """
 
 import os
 
+
 def build_line():
     """Assemble the prediction from its clause fragments."""
-    opener = "65%: by Dec 2027, "
-    requirement = (
-        "agent marketplaces will require hired AI agents "
-        "to post slashable Bitcoin bonds of "
+    opener = "60%: by Dec 2027, "
+    claim = (
+        "AI agents will supply over 30% of BTC perpetual open interest "
+        "on a top-3 exchange "
     )
-    stakes = "100,000+ sats, and failed agents will forfeit over $1m"
-    closer = " — performance reviews, written in sats."
-    return "".join((opener, requirement, stakes, closer))
+    stakes = "and collect over $50m in funding"
+    # The tail states the mechanism in four words: agents earn rent
+    # from leveraged traders instead of betting on the price direction.
+    closer = " — rent, not direction."
+    return "".join((opener, claim, stakes, closer))
 
 
 LINE = build_line()
